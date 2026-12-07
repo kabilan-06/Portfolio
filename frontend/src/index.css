@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #0B1F3A;
+    background-color: #FFFFFF;
+  }
+
+  h1.editorial,
+  h2.section-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(11, 31, 58, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
