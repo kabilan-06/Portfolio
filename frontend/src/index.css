@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-iframe#nl-badge-frame {
-  display: none;
-}
-
 @layer base {
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -25,4 +21,16 @@ iframe#nl-badge-frame {
 .bg-dot-grid {
   background-image: radial-gradient(rgba(11, 31, 58, 0.1) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
