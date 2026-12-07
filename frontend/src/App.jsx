@@ -106,17 +106,39 @@ export default function App() {
   const handleContactSubmit = async (e) => {
     e.preventDefault();
     setSubmitState({ loading: true, success: null, error: null });
+
+    const isLocalhost =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+    if (!API_BASE && !isLocalhost) {
+      const subject = encodeURIComponent(formData.subject || `Portfolio Message from ${formData.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      );
+      window.location.href = `mailto:${portfolio.profile.email}?subject=${subject}&body=${body}`;
+      setSubmitState({
+        loading: false,
+        success: `Opening your email app to send this message to ${portfolio.profile.email}.`,
+        error: null,
+      });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      return;
+    }
+
     try {
       const res = await fetch(`${API_BASE}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.message || 'Unable to send message.');
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await res.json() : null;
+      if (!res.ok) {
+        throw new Error(data?.message || 'Unable to send message right now.');
+      }
       setSubmitState({
         loading: false,
-        success: data.message || 'Thank you! Your message has been received.',
+        success: data?.message || 'Thank you! Your message has been received.',
         error: null,
       });
       setFormData({ name: '', email: '', subject: '', message: '' });
@@ -126,7 +148,7 @@ export default function App() {
         success: null,
         error:
           err.message === 'Failed to fetch'
-            ? 'Could not reach the server right now — please email kabilan4549@gmail.com directly.'
+            ? `Could not reach the server right now — please email ${portfolio.profile.email} directly.`
             : err.message,
       });
     }
